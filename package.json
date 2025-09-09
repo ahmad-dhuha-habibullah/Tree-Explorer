@@ -15,7 +15,8 @@
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^6.1.4",
     "svelte": "^5.38.7",
-    "vite": "^7.1.5"
+    "vite": "^7.1.5",
+    "vite-plugin-singlefile": "^2.3.0"
   },
   "dependencies": {
     "leaflet": "^1.9.4"
