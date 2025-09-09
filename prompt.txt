@@ -1,1 +1,0 @@
-I want to make the landing page filled with images and scrollable and engaging like treesg does. I don't want to use emoji to picture the icons. I want you to make the Tree Explorer logo streched to the left and add tree logo streched to the right. I want to implement multi language feature as well.   
