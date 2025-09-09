@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tree Explorer - Discover, Map & Protect Our Urban Forest</title>
+    <meta name="description" content="Join our community-driven initiative to map, learn about, and protect local trees. Explore our interactive map, contribute new tree data, and help build a greener future.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌳</text></svg>">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nparks-green': '#2E7D32',
+                        'nparks-green-light': '#4CAF50',
+                        'nparks-green-dark': '#1B5E20',
+                        'nparks-brown': '#5D4037',
+                        'nparks-brown-light': '#8D6E63',
+                        'nparks-beige': '#F5F5DC',
+                        'nparks-cream': '#FFF8E1',
+                        'nparks-earth': '#8D6E63',
+                        'nparks-forest': '#1B5E20',
+                        'nparks-sage': '#9E9E9E',
+                        'nparks-mint': '#C8E6C9',
+                        'nparks-olive': '#689F38'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            -webkit-font-smoothing: antialiased; 
+            -moz-osx-font-smoothing: grayscale; 
+        }
+        .playfair { font-family: 'Inter', sans-serif; }
+        * { font-family: 'Inter', sans-serif; }
+        
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        /* NParks-inspired gradient backgrounds */
+        .hero-gradient {
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 25%, #4CAF50 50%, #689F38 75%, #8BC34A 100%);
+        }
+        
+        .feature-gradient {
+            background: linear-gradient(135deg, #F5F5DC 0%, #FFF8E1 50%, #C8E6C9 100%);
+        }
+        
+        .earth-gradient {
+            background: linear-gradient(135deg, #5D4037 0%, #8D6E63 50%, #A1887F 100%);
+        }
+        
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* NParks-inspired button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(27, 94, 32, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #5D4037;
+            color: #5D4037;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #5D4037;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(93, 64, 55, 0.3);
+        }
+        
+        .btn-earth {
+            background: linear-gradient(135deg, #5D4037 0%, #8D6E63 100%);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-earth:hover {
+            background: linear-gradient(135deg, #3E2723 0%, #5D4037 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
+
